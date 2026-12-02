@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MASHARI LINKS</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#293752;--text:#edf3ff;--muted:#9eacc5;--accent:#78a9ff;--danger:#ff7b88}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1020,#101a30);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{max-width:1050px;margin:auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#477fe0,#8b75ed);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 24px #426ed044}
+h1{font-size:25px;letter-spacing:1.4px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}button,.filebtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:11px;cursor:pointer;font:inherit;font-size:13px}button.primary{background:#376fd0;border-color:#5288e5}button:hover,.filebtn:hover{filter:brightness(1.15)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat,.panel,.card{background:#121a2deF;border:1px solid var(--line);border-radius:16px}.stat{padding:15px}.stat strong{display:block;font-size:23px}.stat span{color:var(--muted);font-size:12px}
+.panel{padding:17px;margin-bottom:18px}.panel h2{font-size:16px;margin:0 0 14px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}input,select,textarea{width:100%;background:#0c1426;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px;font:inherit;font-size:14px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}.full{grid-column:1/-1}.formfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}.hint{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 14px}.toolbar input{flex:1;min-width:190px}.toolbar select{width:auto;min-width:155px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:12px}.card{padding:15px;display:flex;flex-direction:column;gap:10px;min-height:175px}.cardtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.card h3{font-size:16px;margin:0;overflow-wrap:anywhere}.tag{font-size:11px;color:#b8d0ff;background:#24395d;padding:5px 9px;border-radius:30px;white-space:nowrap}.desc{font-size:13px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}.url{font-size:12px;color:#8db5ff;direction:ltr;text-align:left;overflow-wrap:anywhere;text-decoration:none}.cardfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}.cardfoot .tools{display:flex;gap:6px}.small{padding:7px 9px;font-size:12px}.fav{color:#ffd36a}.empty{text-align:center;color:var(--muted);padding:42px 12px;border:1px dashed var(--line);border-radius:16px}.empty b{display:block;color:var(--text);margin-bottom:7px}.hidden{display:none!important}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:28px;line-height:1.7}
+@media(max-width:600px){.wrap{padding:20px 13px 40px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:20px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.toolbar select{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">↗</div><div><h1>MASHARI LINKS</h1><div class="sub">مكتبتك الشخصية للروابط — مرتبة في مكان واحد</div></div></div>
+ <div class="actions">
+  <button id="exportBtn">تصدير نسخة احتياطية</button>
+  <label class="filebtn">استيراد ملف <input id="importFile" type="file" accept="application/json" class="hidden"></label>
+ </div>
+</header>
+<section class="stats">
+ <div class="stat"><strong id="totalCount">0</strong><span>إجمالي الروابط</span></div>
+ <div class="stat"><strong id="favCount">0</strong><span>المفضلة</span></div>
+ <div class="stat"><strong id="categoryCount">0</strong><span>التصنيفات المستخدمة</span></div>
+</section>
+<section class="panel">
+ <h2 id="formTitle">＋ إضافة رابط جديد</h2>
+ <form id="linkForm">
+  <div class="formgrid">
+   <input id="name" placeholder="اسم الرابط" required maxlength="100">
+   <select id="category">
+    <option>مواقع</option><option>تطبيقات</option><option>أدوات</option><option>تعليم</option><option>موسيقى</option><option>صحة وراحة</option><option>منتجات</option><option>أخرى</option>
+   </select>
+   <input id="url" class="full" type="url" placeholder="https://example.com" required>
+   <textarea id="description" class="full" rows="2" placeholder="وصف مختصر (اختياري)" maxlength="300"></textarea>
+  </div>
+  <div class="formfoot"><span class="hint">تُحفظ الروابط على هذا الجهاز والمتصفح فقط.</span><div><button type="button" id="cancelEdit" class="hidden">إلغاء</button> <button class="primary" id="saveBtn" type="submit">حفظ الرابط</button></div></div>
+ </form>
+</section>
+<div class="toolbar">
+ <input id="search" placeholder="ابحث عن رابط أو وصف...">
+ <select id="filter"><option value="">كل التصنيفات</option><option>مواقع</option><option>تطبيقات</option><option>أدوات</option><option>تعليم</option><option>موسيقى</option><option>صحة وراحة</option><option>منتجات</option><option>أخرى</option></select>
+ <select id="sort"><option value="new">الأحدث أولاً</option><option value="az">الاسم: أ إلى ي</option><option value="fav">المفضلة أولاً</option></select>
+</div>
+<div id="links" class="grid"></div>
+<div id="empty" class="empty"><b>مكتبتك جاهزة للانطلاق ✨</b>أضف أول رابط ليظهر هنا.</div>
+<footer>نسخة محلية — بياناتك لا تُرسل إلى أي خادم. استخدم «تصدير نسخة احتياطية» للاحتفاظ بروابطك أو نقلها إلى جهاز آخر.</footer>
+</div>
+<script>
+const KEY='mashari-links-v1';
+let links=JSON.parse(localStorage.getItem(KEY)||'[]'), editing=null;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(links));render()}
+function safeUrl(raw){try{const u=new URL(raw);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
+function render(){
+ const q=$('search').value.trim().toLowerCase(),cat=$('filter').value,sort=$('sort').value;
+ let data=links.filter(x=>(!cat||x.category===cat)&&(!q||[x.name,x.url,x.description,x.category].join(' ').toLowerCase().includes(q)));
+ if(sort==='az')data.sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+ else if(sort==='fav')data.sort((a,b)=>Number(b.fav)-Number(a.fav)||b.created-a.created);
+ else data.sort((a,b)=>b.created-a.created);
+ $('totalCount').textContent=links.length;$('favCount').textContent=links.filter(x=>x.fav).length;$('categoryCount').textContent=new Set(links.map(x=>x.category)).size;
+ $('links').innerHTML=data.map(x=>`<article class="card">
+ <div class="cardtop"><h3>${esc(x.name)}</h3><span class="tag">${esc(x.category)}</span></div>
+ ${x.description?`<div class="desc">${esc(x.description)}</div>`:''}
+ <a class="url" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.url)}</a>
+ <div class="cardfoot"><button class="small fav" data-action="fav" data-id="${x.id}">${x.fav?'★ مفضلة':'☆ أضف للمفضلة'}</button><div class="tools"><button class="small" data-action="edit" data-id="${x.id}">تعديل</button><button class="small" data-action="delete" data-id="${x.id}">حذف</button></div></div>
+ </article>`).join('');
+ $('empty').classList.toggle('hidden',data.length>0);
+ if(data.length===0&&links.length>0){$('empty').classList.remove('hidden');$('empty').innerHTML='<b>لا توجد نتائج</b>جرّب تغيير كلمة البحث أو التصنيف.'}
+ else if(links.length===0){$('empty').innerHTML='<b>مكتبتك جاهزة للانطلاق ✨</b>أضف أول رابط ليظهر هنا.'}
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function resetForm(){editing=null;$('linkForm').reset();$('formTitle').textContent='＋ إضافة رابط جديد';$('saveBtn').textContent='حفظ الرابط';$('cancelEdit').classList.add('hidden')}
+$('linkForm').addEventListener('submit',e=>{e.preventDefault();const url=safeUrl($('url').value.trim());if(!url){alert('أدخل رابطاً صحيحاً يبدأ بـ https:// أو http://');return}
+ const item={id:editing||String(Date.now())+Math.random().toString(16).slice(2),name:$('name').value.trim(),category:$('category').value,url,description:$('description').value.trim(),created:Date.now(),fav:false};
+ if(editing){const old=links.find(x=>x.id===editing);item.created=old.created;item.fav=old.fav;links=links.map(x=>x.id===editing?item:x)}else links.push(item);
+ resetForm();save()});
+$('cancelEdit').onclick=resetForm;
+$('links').addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;const x=links.find(v=>v.id===b.dataset.id);if(!x)return;
+ if(b.dataset.action==='fav'){x.fav=!x.fav;save()}
+ if(b.dataset.action==='delete'&&confirm('هل تريد حذف هذا الرابط؟')){links=links.filter(v=>v.id!==x.id);save()}
+ if(b.dataset.action==='edit'){$('name').value=x.name;$('category').value=x.category;$('url').value=x.url;$('description').value=x.description;editing=x.id;$('formTitle').textContent='✎ تعديل الرابط';$('saveBtn').textContent='حفظ التعديلات';$('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+});
+['search','filter','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(links,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mashari-links-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const arr=JSON.parse(await f.text());if(!Array.isArray(arr))throw Error();const incoming=arr.filter(x=>x&&x.name&&safeUrl(x.url)).map(x=>({...x,id:String(Date.now())+Math.random().toString(16).slice(2),url:safeUrl(x.url)}));if(confirm(`سيتم استيراد ${incoming.length} رابطاً. هل تريد المتابعة؟`)){links.push(...incoming);save()}}catch{alert('تعذّر قراءة الملف. اختر نسخة احتياطية صادرة من MASHARI LINKS.')}e.target.value=''};
+render();
+</script>
+</body></html>
